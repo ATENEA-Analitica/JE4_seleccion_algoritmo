@@ -51,7 +51,6 @@ JE4_Seleccion_Algoritmo/
 │
 ├── .gitignore                 # Configuración de exclusión de archivos sensibles
 ├── JE4_Main.R                 # 🔴 ORQUESTADOR PRINCIPAL (Entry Point)
-├── JE4_Seleccion.Rproj        # Archivo de proyecto RStudio
 ├── README.md                  # Documentación técnica (Este archivo)
 ├── renv.lock                  # Manifiesto de dependencias exactas (Freeze)
 │
@@ -64,9 +63,7 @@ JE4_Seleccion_Algoritmo/
 │   ├── 3_puntuacion.R         # Cálculo de puntajes y ordenamiento (Ranking)
 │   ├── 4_asignacion.R         # Motor iterativo de asignación de cupos y presupuesto
 │   └── 5_cierre.R             # Generación de puestos y listas de espera
-│
-└── renv/                      # Librería local del proyecto (Aislada del sistema)
-
+└── 
 ```
 
 ---
@@ -386,4 +383,5 @@ Este algoritmo es determinístico. Esto significa que **siempre generará exacta
 **Desarrollado por:** SAIGC - ATENEA
 
 **Fecha de Publicación:** Enero 2026
+
 ```
