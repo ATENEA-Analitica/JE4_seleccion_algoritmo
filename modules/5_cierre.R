@@ -208,5 +208,5 @@ JE4_PER_OFERTA<- merge(x=JE4_PER_OFERTA, y=PUESTOS[,c("ID_PERSONA_OFERTA","PUEST
 
 # BORRAR VARIABLES PARA CALCULO DEL PUESTO
 rm(PUESTOS)
-
+write.xlsx(JE4_PER_OFERTA, 'Resultados.xlsx')
 cat(">> Módulo 5 completado: Resultados Finales listos en objeto 'JE4_PER_OFERTA'.\n")

@@ -79,11 +79,28 @@ cat("\n[5/5] Generando Listas de Espera y Resultados Finales...\n")
 source(file.path("modules", "5_cierre.R"), local = TRUE, echo = FALSE)
 
 #===============================================================================
-# 5. FINALIZACIÓN
+# 5. EXPORTACIÓN COMPLETA (FINALIZACIÓN)
 #===============================================================================
+
+cat("\n[6/5] Guardando archivo Excel con todas las tablas de auditoría...\n")
+
+# Definir la ruta de salida
+archivo_salida <- file.path("JE4_Resultados_Completos.xlsx")
+
+# Creamos una lista con los 4 dataframes que existen en memoria
+# El nombre a la izquierda del = será el nombre de la pestaña en Excel
+lista_de_hojas <- list(
+  "JE4_PER_OFERTA" = JE4_PER_OFERTA, # Resultados por aspirante
+  "BASE_OFERTA"    = BASE_OFERTA,    # Control de cupos y remanentes
+  "BASE_FDL"       = BASE_FDL,       # Ejecución presupuestal FDL
+  "BASE_ANUAL"     = BASE_ANUAL      # Ejecución presupuestal Atenea
+)
+
+# Exportar todo en un solo paso
+write.xlsx(lista_de_hojas, file = archivo_salida)
 
 cat("\n================================================================\n")
 cat(" PROCESO COMPLETADO EXITOSAMENTE \n")
 cat("================================================================\n")
-cat("El dataframe final con los resultados se llama: 'JE4_PER_OFERTA'.\n")
-cat("Puede exportarlo usando: write.xlsx(JE4_PER_OFERTA, 'Resultados.xlsx')\n")
+cat("Se ha generado el archivo:", archivo_salida, "\n")
+cat("Este archivo contiene las 4 hojas idénticas a la versión original.\n")
